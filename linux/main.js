@@ -479,7 +479,7 @@ async function selfTest(w) {
   await shot("k0-signin");
   press(/^N\. Sign up as a new driver/); w.entries.name.set_text("Test Driver"); await shot("k1-newdriver");
   press(/^Get the keys/); must(G.P && G.P.name === "Test Driver", "driver made"); await shot("k2-home");
-  if (calls) for (let i = 0; i < 2400 && w.booth.spoken < calls; i++) await pause(50);
+  if (calls) for (let i = 0; i < 2400 && w.booth.spoken < calls && w.booth.busy(); i++) await pause(50);   // until they have nothing more to say
   fast();
   const live = async () => { const L = G.live; for (let i = 0; i < 40000 && G.live === L; i++) {
       const k = KKV.autoKey(L); if (k) w.run(KK.key(G, k));

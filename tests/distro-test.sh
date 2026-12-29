@@ -25,13 +25,13 @@ useradd -m t; echo 't ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/t
 su - t -c '
   cd /tmp && tar xzf /dist/KnockKnockRoutes-Linux.tar.gz
   Xvfb :5 -screen 0 1024x768x24 -nolisten tcp >/dev/null 2>&1 & sleep 2
-  export DISPLAY=:5 NO_AT_BRIDGE=1 BP_SILENT=1 BP_SELFTEST=1 
+  export DISPLAY=:5 NO_AT_BRIDGE=1 BP_SILENT=1 BP_SELFTEST=1 BP_SPEED=30
   dbus-run-session -- ./KnockKnockRoutes/knock-knock-routes 2>&1 | grep -E \"SELFTEST|Error|error:|Installing|Installed|Piper|missing\" | grep -v Gtk-WARNING
   echo \"menu entry: \$(ls ~/.local/share/applications)\"
   echo \"Piper: \$(~/.local/share/knock-knock-routes/piper/piper --help >/dev/null 2>&1 && echo runs || echo missing)\"
   if [ -d /voices ]; then
     rm -rf ~/.config/knock-knock-routes; mkdir -p ~/.local/share/knock-knock-routes/voices && cp /voices/*.onnx /voices/*.onnx.json ~/.local/share/knock-knock-routes/voices/
-    BP_SILENT= BP_TEST_AUDIO=1 BP_SELFTEST_CALLS=5 BP_KEEP_WAV=/out dbus-run-session -- ~/.local/bin/knock-knock-routes 2>&1 | grep -E \"SELFTEST|fell back\"
+    BP_SILENT= BP_TEST_AUDIO=1 BP_SPEED=6 BP_JOBS=city BP_SELFTEST_CALLS=5 BP_KEEP_WAV=/out dbus-run-session -- ~/.local/bin/knock-knock-routes 2>&1 | grep -E \"SELFTEST|fell back\"
     echo \"Recordings kept: \$(ls /out | wc -l)\"
   fi
 '
